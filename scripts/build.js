@@ -9,6 +9,8 @@
  *   "name", "linkedin" y "text", una lista de párrafos ("" deja una línea en blanco).
  * - El idioma por defecto se publica en la raíz y el resto en su carpeta (es/, ...).
  * - Copia los recursos (CSS, JS, imágenes, documentos) y genera sitemap.xml y robots.txt.
+ *   Como robots.txt solo se lee en la raíz del dominio, también enlaza los sitemaps de las
+ *   otras webs publicadas bajo él (site.otherSitemaps).
  */
 const fs = require('fs');
 const path = require('path');
@@ -26,7 +28,8 @@ const site = {
 	template: 'src/index.html',
 	translations: 'data/translations.js',
 	recommendations: 'data/recommendations.json',
-	copy: ['dist', 'assets', 'favicon.png', 'google2b1b5986881ddb0d.html']
+	copy: ['dist', 'assets', 'favicon.png', 'google2b1b5986881ddb0d.html'],
+	otherSitemaps: ['https://elonso95.github.io/J_Vincent_A_R/sitemap.xml']
 };
 
 const translations = require(path.join(root, site.translations));
@@ -48,7 +51,7 @@ for (const item of site.copy) {
 }
 
 fs.writeFileSync(path.join(output, 'sitemap.xml'), buildSitemap());
-fs.writeFileSync(path.join(output, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + site.url + 'sitemap.xml\n');
+fs.writeFileSync(path.join(output, 'robots.txt'), buildRobots());
 
 console.log('Web generada en ' + path.relative(root, output) + ': ' + Object.keys(site.languages).join(', '));
 
@@ -224,6 +227,11 @@ function buildSitemap() {
 	return '<?xml version="1.0" encoding="UTF-8"?>\n' +
 		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
 		urls + '\n</urlset>\n';
+}
+
+function buildRobots() {
+	const sitemaps = [site.url + 'sitemap.xml'].concat(site.otherSitemaps);
+	return 'User-agent: *\nAllow: /\n\n' + sitemaps.map(sitemap => 'Sitemap: ' + sitemap + '\n').join('');
 }
 
 function escapeHtml(text) {
