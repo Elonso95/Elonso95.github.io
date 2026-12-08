@@ -5,6 +5,8 @@
  *
  * - src/index.html es la plantilla. Los elementos con la clase "translate" y un data-key
  *   se rellenan con el texto de data/translations.js para cada idioma.
+ * - Las recomendaciones del carrusel salen de data/recommendations.json: cada una tiene
+ *   "name", "linkedin" y "text", una lista de párrafos ("" deja una línea en blanco).
  * - El idioma por defecto se publica en la raíz y el resto en su carpeta (es/, ...).
  * - Copia los recursos (CSS, JS, imágenes, documentos) y genera sitemap.xml y robots.txt.
  */
@@ -23,11 +25,13 @@ const site = {
 	},
 	template: 'src/index.html',
 	translations: 'data/translations.js',
+	recommendations: 'data/recommendations.json',
 	copy: ['dist', 'assets', 'favicon.png', 'google2b1b5986881ddb0d.html']
 };
 
 const translations = require(path.join(root, site.translations));
-const template = fs.readFileSync(path.join(root, site.template), 'utf8');
+const recommendations = JSON.parse(fs.readFileSync(path.join(root, site.recommendations), 'utf8'));
+const template =fs.readFileSync(path.join(root, site.template), 'utf8');
 
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
@@ -53,6 +57,7 @@ function buildPage(language) {
 	const depth = site.languages[language].folder.split('/').filter(Boolean).length;
 	let html = fillTranslations(template, texts, language);
 	html = fillYearsOfExperience(html);
+	html = fillRecommendations(html);
 	html = prefixRelativeUrls(html, '../'.repeat(depth));
 	html = setLanguageLinks(html, depth);
 	html = setHead(html, language, texts);
@@ -106,6 +111,38 @@ function getText(texts, key, language) {
 function fillYearsOfExperience(html) {
 	return html.replace(/(<span id="years" data-since="(\d+)">)(<\/span>)/g, (all, start, since, end) =>
 		start + (new Date().getFullYear() - Number(since)) + end);
+}
+
+function fillRecommendations(html) {
+	const nl = html.includes('\r\n') ? '\r\n' : '\n';
+	return html.replace(/(\r?\n)(\t*)(<(div|ol)\s[^>]*\bdata-recommendations="(items|indicators)"[^>]*>)(<\/\4>)/g,
+		(all, lineBreak, indent, start, tagName, part, end) => {
+			const lines = part === 'items' ? recommendationItems() : recommendationIndicators();
+			return lineBreak + indent + start + lines.map(line => nl + indent + '\t' + line).join('') + nl + indent + end;
+		});
+}
+
+function recommendationItems() {
+	return recommendations.flatMap((recommendation, index) => [
+		'<div class="carousel-item' + (index === 0 ? ' active' : '') + '">',
+		'\t<div class="testimonial">',
+		'\t\t<div class="testimonial-body">',
+		'\t\t\t<h3 class="testimonial-title">' + escapeHtml(recommendation.name) + '</h3>',
+		'\t\t\t<h4 class="testimonial-subtitle"><a href="' + escapeAttribute(recommendation.linkedin) + '" target="_blank">Linkedin</a></h4>',
+		'\t\t\t<p class="testimonial-text">'
+	].concat(
+		recommendation.text.map((paragraph, line) =>
+			'\t\t\t\t' + escapeHtml(paragraph) + (line < recommendation.text.length - 1 ? '<br />' : '')),
+		'\t\t\t</p>',
+		'\t\t</div>',
+		'\t</div>',
+		'</div>'
+	));
+}
+
+function recommendationIndicators() {
+	return recommendations.map((recommendation, index) =>
+		'<li data-target="#carousel" data-slide-to="' + index + '"' + (index === 0 ? ' class="active"' : '') + '></li>');
 }
 
 function prefixRelativeUrls(html, prefix) {
@@ -187,6 +224,10 @@ function buildSitemap() {
 	return '<?xml version="1.0" encoding="UTF-8"?>\n' +
 		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
 		urls + '\n</urlset>\n';
+}
+
+function escapeHtml(text) {
+	return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function escapeAttribute(text) {
