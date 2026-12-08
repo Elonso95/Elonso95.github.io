@@ -305,6 +305,7 @@ var translates = {
 };
 
 function changeLanguage(language) {
+    document.documentElement.lang = language;
     var translateElements = document.getElementsByClassName('translate');
     for (var i = 0; i < translateElements.length; i++) {
       var element = translateElements[i];
