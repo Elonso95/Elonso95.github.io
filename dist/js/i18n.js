@@ -23,7 +23,8 @@ var translates = {
         mar: "Mar",
         apr: "Abr",
         aug: "Ago",
-        dec: "Dic"
+        dec: "Dic",
+        now: "Actualidad"
       },
       section: {
         one: {
@@ -174,7 +175,8 @@ var translates = {
         mar: "Mar",
         apr: "Apr",
         aug: "Aug",
-        dec: "Dic"
+        dec: "Dec",
+        now: "Present"
       },
       section: {
         one: {
@@ -207,7 +209,7 @@ var translates = {
         },
         forth: {
           databasequery: "Databases and Query Languages",
-          others: "Otros",
+          others: "Others",
           programminglang: "Programming Languages",
           testing: "Testing",
           title: "Skills",
