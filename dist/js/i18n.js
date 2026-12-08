@@ -93,7 +93,7 @@ var translates = {
             <div class="progress progress-animated mb-9">
               <div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
             </div>
-            <p style="margin-top: -5%;">
+            <p class="language-description">
               Mi formación de inglés comenzó con el sistema educativo español, pero fue en mi primer viaje a los Países Bajos donde experimenté un gran avance en este idioma. 
               Allí trabajé como voluntario en un hostal durante un mes y conocí a gente de todo el mundo que hablaba inglés con fluidez. 
               Eso me inspiró a querer dominar el idioma yo también. Desde entonces, he adaptado mi entorno para rodearme de inglés, viendo películas y series, 
@@ -243,7 +243,7 @@ var translates = {
             <div class="progress progress-animated mb-9">
               <div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
             </div>
-            <p style="margin-top: -5%;">
+            <p class="language-description">
               My English training started with the Spanish educational system, but it was on my first trip to the Netherlands where I experienced a great improvement in this language. 
               There I worked as a volunteer in a hostel for a month and met people from all over the world who spoke English fluently. That inspired me to want to master 
               the language too. Since then, I have adapted my environment to surround myself with English, watching movies and series, listening to music and podcasts, 

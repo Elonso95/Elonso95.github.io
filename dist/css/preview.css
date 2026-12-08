@@ -102,3 +102,33 @@ section#section-04 img.card-img-top {
     width: 5%;
     margin-bottom: 2%;
 }
+
+.download-cv-container {
+	display: contents;
+}
+
+.skill-label {
+	display: inline-flex;
+}
+
+section#section-04 a.card.skill-card-inline {
+	display: ruby-text;
+}
+
+.linkedin-icon {
+	width: auto;
+	height: 18px;
+	vertical-align: unset;
+}
+
+.modal-certificate {
+	margin-top: 4%;
+}
+
+.card-tags .issued-label {
+	font-weight: 700;
+}
+
+.language-description {
+	margin-top: -5%;
+}
