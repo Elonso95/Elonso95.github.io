@@ -35,12 +35,12 @@
 <body class="with-header position-relative" data-spy="scroll" data-target="#sections-nav" data-offset="80">
 	<header class="header">
 		<div class="container-fluid-limited d-flex align-items-center justify-content-between">
-			<a href="index.html" class="header-brand">
+			<a href="./" class="header-brand">
 				<img src="assets/img/logo_b.svg" data-light-src="assets/img/logo.svg" data-dark-src="assets/img/logo_b.svg" alt="Elvis Alonso Lueje">
 			</a>
 			<div>
-				<button class="flag-button" onclick="callToChangeLanguage('en')"><img src="assets/img/uk_flag.png" alt="English"></button>
-				<button class="flag-button" onclick="callToChangeLanguage('es')"><img src="assets/img/spain_flag.png" alt="Spanish"></button>
+				<a class="flag-button" href="./" data-language="en" hreflang="en" lang="en"><img src="assets/img/uk_flag.png" alt="English"></a>
+				<a class="flag-button" href="es/" data-language="es" hreflang="es" lang="es"><img src="assets/img/spain_flag.png" alt="Español"></a>
 			</div>
 			<button class="sections-nav-toggler" aria-label="Toggle navigation">
 				<span class="sections-nav-toggler-bar"></span>
@@ -1026,7 +1026,6 @@
 		<a href="#theme-blue-black" class="preview-theme preview-color-blue-black" title="Select theme" data-toggle="tooltip" data-theme="blue-black" data-mode="light"></a>
 	</div>
 	<script src="dist/js/all.js"></script>
-	<script src="dist/js/i18n.js"></script>
 	<script src="dist/js/main.js"></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
-// traducciones.js
-var translates = {
+module.exports = {
     es: {
+      meta: {
+        description: "Portfolio en línea de Elvis Alonso Lueje, donde puedes encontrar información sobre mi experiencia laboral, habilidades, conocimientos y proyectos."
+      },
       download : `
         <a id="download-cv" href="assets/docs/CV_Spanish.pdf" download class="button-cv">
           Descargar CV
@@ -33,7 +35,7 @@ var translates = {
         second: {
           title: "Acerca de mi",
           about: `<p>
-                Soy un desarrollador de software con más de <span id="years"></span> años de experiencia en Java y Spring, y con conocimientos de otros lenguajes y frameworks web, 
+                Soy un desarrollador de software con más de <span id="years" data-since="2018"></span> años de experiencia en Java y Spring, y con conocimientos de otros lenguajes y frameworks web, 
                 como Vue, Angular, C#, Python, HTML, CSS y Bootstrap. Me apasiona crear soluciones innovadoras y eficientes para diferentes sectores, 
                 utilizando bases de datos relacionales y servicios y APIs como REST, SOAP, OAuth y JWT.
             </p>
@@ -151,6 +153,9 @@ var translates = {
       },
     },
     en: {
+      meta: {
+        description: "Online portfolio of Elvis Alonso Lueje, where you can find information about my work experience, skills, knowledge, and projects."
+      },
       download : `
         <a id="download-cv" href="assets/docs/CV_English.pdf" download class="button-cv">
           Download CV
@@ -183,7 +188,7 @@ var translates = {
         second: {
           title: "About me",
           about: `<p>
-                I am a software developer with more than <span id="years"></span> years of experience in Java and Spring, and with knowledge of other languages and web frameworks, 
+                I am a software developer with more than <span id="years" data-since="2018"></span> years of experience in Java and Spring, and with knowledge of other languages and web frameworks, 
                 such as Vue, Angular, C#, Python, HTML, CSS and Bootstrap. I am passionate about creating innovative and efficient solutions for different sectors, 
                 using relational databases and services and APIs such as REST, SOAP, OAuth and JWT.
             </p>
@@ -301,18 +306,3 @@ var translates = {
       },
     },
 };
-
-function changeLanguage(language) {
-    document.documentElement.lang = language;
-    var translateElements = document.getElementsByClassName('translate');
-    for (var i = 0; i < translateElements.length; i++) {
-      var element = translateElements[i];
-      var translateKey = element.getAttribute('data-key');
-      var keys = translateKey.split('.');
-      var translatedText = translates[language];
-      for (var j = 0; j < keys.length; j++) {
-        translatedText = translatedText[keys[j]];
-      }
-      element.innerHTML = translatedText;
-    }
-}
