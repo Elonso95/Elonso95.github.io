@@ -1025,67 +1025,8 @@
 		<a href="#theme-pink-black" class="preview-theme preview-color-pink-black" title="Select theme" data-toggle="tooltip" data-theme="pink-black" data-mode="light"></a>
 		<a href="#theme-blue-black" class="preview-theme preview-color-blue-black" title="Select theme" data-toggle="tooltip" data-theme="blue-black" data-mode="light"></a>
 	</div>
+	<script src="dist/js/all.js"></script>
+	<script src="dist/js/i18n.js"></script>
+	<script src="dist/js/main.js"></script>
 </body>
-<script src="dist/js/all.js"></script>
-<script src="dist/js/i18n.js"></script>
-<script>
-	$(function () {
-		$('[data-toggle="tooltip"]').tooltip();
-
-		$('.preview-theme').click(function () {
-			applyTheme($(this).data('theme'), $(this).data('mode'));
-			return false;
-		});
-
-		applyThemeImages();
-		updateDownloadButton();
-	});
-
-	function isDarkMode() {
-		return document.documentElement.getAttribute('data-mode') === 'dark';
-	}
-
-	function applyTheme(theme, mode) {
-		var root = document.documentElement;
-		root.setAttribute('data-theme', theme);
-		if (mode === 'dark') {
-			root.setAttribute('data-mode', 'dark');
-		} else {
-			root.removeAttribute('data-mode');
-		}
-		try {
-			localStorage.setItem('theme', theme);
-			localStorage.setItem('theme-mode', mode);
-		} catch (e) {}
-		applyThemeImages();
-		updateDownloadButton();
-	}
-
-	function applyThemeImages() {
-		var imgSrcData = isDarkMode() ? 'light-src' : 'dark-src';
-		$('img[data-' + imgSrcData + ']').each(function () {
-			$(this).attr('src', $(this).data(imgSrcData));
-		});
-	}
-
-	function updateDownloadButton() {
-		document.getElementById('download-cv').className = isDarkMode() ? 'button-cv-dark' : 'button-cv';
-	}
-
-	function updateYearsOfExperience() {
-		var startYear = 2018;
-		document.getElementById('years').innerHTML = new Date().getFullYear() - startYear;
-	}
-
-	function callToChangeLanguage(language) {
-		changeLanguage(language);
-		updateDownloadButton();
-		updateYearsOfExperience();
-	}
-
-	document.addEventListener('DOMContentLoaded', function () {
-		var userLanguage = navigator.language || navigator.userLanguage;
-		callToChangeLanguage(userLanguage.includes('es') ? 'es' : 'en');
-	});
-</script>
 </html>
