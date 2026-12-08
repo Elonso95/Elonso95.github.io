@@ -1072,30 +1072,20 @@
 		document.getElementById('download-cv').className = isDarkMode() ? 'button-cv-dark' : 'button-cv';
 	}
 
+	function updateYearsOfExperience() {
+		var startYear = 2018;
+		document.getElementById('years').innerHTML = new Date().getFullYear() - startYear;
+	}
+
 	function callToChangeLanguage(language) {
 		changeLanguage(language);
 		updateDownloadButton();
-		var year = 2018; // El año desde el que quieres calcular
-		var date = new Date();
-		var currentYear = date.getFullYear();
-		var yearsPassed = currentYear - year;
-		document.getElementById("years").innerHTML = yearsPassed;
+		updateYearsOfExperience();
 	}
 
-	document.addEventListener("DOMContentLoaded", function() {
+	document.addEventListener('DOMContentLoaded', function () {
 		var userLanguage = navigator.language || navigator.userLanguage;
-		if(userLanguage.includes('es')) {
-			changeLanguage('es');
-		} else if (userLanguage.includes('en')){
-			changeLanguage('en');
-		} else {
-			changeLanguage('en');
-		}
-		var year = 2018; // El año desde el que quieres calcular
-		var date = new Date();
-		var currentYear = date.getFullYear();
-		var yearsPassed = currentYear - year;
-		document.getElementById("years").innerHTML = yearsPassed;
+		callToChangeLanguage(userLanguage.includes('es') ? 'es' : 'en');
 	});
 </script>
 </html>
