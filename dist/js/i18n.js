@@ -2,7 +2,7 @@
 var translates = {
     es: {
       download : `
-        <a id="download-hiperlink" href="assets/docs/CV_Spanish.pdf" download class="button-cv">
+        <a id="download-cv" href="assets/docs/CV_Spanish.pdf" download class="button-cv">
           Descargar CV
         </a>
       `,
@@ -152,7 +152,7 @@ var translates = {
     },
     en: {
       download : `
-        <a id="download-hiperlink" href="assets/docs/CV_English.pdf" download class="button-cv">
+        <a id="download-cv" href="assets/docs/CV_English.pdf" download class="button-cv">
           Download CV
         </a>
       `,
