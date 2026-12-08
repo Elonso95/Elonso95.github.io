@@ -38,7 +38,7 @@ var translates = {
                 utilizando bases de datos relacionales y servicios y APIs como REST, SOAP, OAuth y JWT.
             </p>
             <p>
-                Mi formación en Java comenzó en la FP de Desarrollo de Aplicaciones Web de nivel superior, donde participé en un proyecto Erasmus+ junto 
+                Mi formación en Java comenzó en la FP de Desarrollo de Aplicaciones Multiplataforma de nivel superior, donde participé en un proyecto Erasmus+ junto 
                 con otros estudiantes de diferentes países europeos. Desarrollamos una aplicación web con AngularJS y Firebase para promover el aprendizaje en 
                 el aula a través de la gamificación. Fue una experiencia muy enriquecedora, tanto técnicamente como personalmente.
             </p>
@@ -190,7 +190,7 @@ var translates = {
                 using relational databases and services and APIs such as REST, SOAP, OAuth and JWT.
             </p>
             <p>
-                My training in Java began in the FP of Web Application Development of higher level, where I participated in an Erasmus+ project together 
+                My training in Java began in the FP of Cross-Platform Application Development of higher level, where I participated in an Erasmus+ project together 
                 with other students from different European countries. We developed a web application with AngularJS and Firebase to promote learning in the 
                 classroom through gamification. It was a very enriching experience, both technically and personally.
             </p>
