@@ -11,7 +11,7 @@ var translates = {
       },
       modals: {
         java: {
-          microservices: "Microservicios basados en Spring Batch y Sring Boot",
+          microservices: "Microservicios basados en Spring Batch y Spring Boot",
           others: "Otros"
         },
         js: {
@@ -28,7 +28,7 @@ var translates = {
       },
       section: {
         one: {
-          role: "DESAROLLADOR DE APLICACIONES MULTIPLATAFORMA"
+          role: "DESARROLLADOR DE APLICACIONES MULTIPLATAFORMA"
         },
         second: {
           title: "Acerca de mi",
@@ -134,7 +134,7 @@ var translates = {
           title: "Licencias y Certificados"
         },
         ten: {
-          intouch: "Manten el contacto",
+          intouch: "Mantén el contacto",
           title: "Contacto"
         }
       },
@@ -163,7 +163,7 @@ var translates = {
       },
       modals: {
         java: {
-          microservices: "Microservices based on Spring Batch and Sring Boot",
+          microservices: "Microservices based on Spring Batch and Spring Boot",
           others: "Others"
         },
         js: {
