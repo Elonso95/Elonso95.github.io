@@ -1,5 +1,5 @@
-// Lógica de la página: temas, idioma, años de experiencia y animación de entrada de las secciones.
-// Se carga al final del <body>, después de all.js (jQuery + Bootstrap) e i18n.js.
+// Lógica de la página: temas, enlaces de idioma, años de experiencia y animación de entrada de las secciones.
+// Se carga al final del <body>, después de all.js (jQuery + Bootstrap).
 
 $(function () {
 	$('[data-toggle="tooltip"]').tooltip();
@@ -10,9 +10,28 @@ $(function () {
 		return false;
 	});
 
+	$('.flag-button').click(function () {
+		rememberLanguage($(this).data('language'));
+		keepCurrentSection(this);
+	});
+
 	applyThemeImages();
 	updateDownloadButton();
+	updateYearsOfExperience();
 });
+
+function rememberLanguage(language) {
+	try {
+		localStorage.setItem('language', language);
+	} catch (e) {}
+}
+
+function keepCurrentSection(link) {
+	var activeSection = document.querySelector('.sections-nav-link.active');
+	if (activeSection) {
+		link.href = link.href.split('#')[0] + activeSection.getAttribute('href');
+	}
+}
 
 function revealSectionsWhileScrolling() {
 	if (!('IntersectionObserver' in window)) {
@@ -63,17 +82,6 @@ function updateDownloadButton() {
 }
 
 function updateYearsOfExperience() {
-	var startYear = 2018;
-	document.getElementById('years').innerHTML = new Date().getFullYear() - startYear;
+	var years = document.getElementById('years');
+	years.textContent = new Date().getFullYear() - Number(years.getAttribute('data-since'));
 }
-
-function callToChangeLanguage(language) {
-	changeLanguage(language);
-	updateDownloadButton();
-	updateYearsOfExperience();
-}
-
-document.addEventListener('DOMContentLoaded', function () {
-	var userLanguage = navigator.language || navigator.userLanguage;
-	callToChangeLanguage(userLanguage.includes('es') ? 'es' : 'en');
-});

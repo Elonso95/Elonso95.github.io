@@ -40,6 +40,8 @@
 }
 
 .flag-button {
+	display: inline-block;
+	padding: 1px 6px;
 	background: none;
     border: none;
 }
