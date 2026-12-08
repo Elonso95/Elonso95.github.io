@@ -89,18 +89,18 @@ var translates = {
             <div class="progress progress-animated mb-9">
               <div class="progress-bar" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
             </div>
-            <strong>Ingles</strong>
+            <strong>Inglés</strong>
             <div class="progress progress-animated mb-9">
               <div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
             </div>
             <p style="margin-top: -5%;">
-              Mi formación de inglés comenzó con el sistema educativo español, pero fue en mi primer viaje a los Paises Bajos donde experimenté un gran avance en este idioma. 
+              Mi formación de inglés comenzó con el sistema educativo español, pero fue en mi primer viaje a los Países Bajos donde experimenté un gran avance en este idioma. 
               Allí trabajé como voluntario en un hostal durante un mes y conocí a gente de todo el mundo que hablaba inglés con fluidez. 
               Eso me inspiró a querer dominar el idioma yo también. Desde entonces, he adaptado mi entorno para rodearme de inglés, viendo películas y series, 
               escuchando música y podcasts, leyendo libros y artículos, y haciendo cursos y proyectos de otros ámbitos, pero en inglés.
             </p>
             <p>
-              He viajado por países como Paises Bajos, Dinamarca, Hungría, Estonia, Rumanía, Bulgaria… Donde, a pesar de que el inglés no es su lengua oficial, 
+              He viajado por países como Países Bajos, Dinamarca, Hungría, Estonia, Rumanía, Bulgaria… Donde, a pesar de que el inglés no es su lengua oficial,
               he tenido que usarlo para hacer todo tipo de cosas, desde reservar un alojamiento hasta pedir en un restaurante o bar. Aunque no tengo una 
               titulación oficial que lo certifique, puedo demostrar mi nivel de inglés con facilidad, ya que no me cuesta entablar una conversación y 
               siempre busco oportunidades para mejorar mi inglés.
