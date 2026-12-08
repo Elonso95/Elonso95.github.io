@@ -12,7 +12,21 @@
 	<meta property="og:locale:alternate" content="es_ES"/>
 	<meta property="og:image" content="https://elonso95.github.io/assets/img/preview.png"/>
 	<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,800&display=swap" rel="stylesheet">
-	<link href="dist/css/yellow-black.css" rel="stylesheet">
+	<link href="dist/css/theme.css" rel="stylesheet">
+	<link href="dist/css/themes.css" rel="stylesheet">
+	<script>
+		(function () {
+			try {
+				var theme = localStorage.getItem('theme');
+				if (theme) {
+					document.documentElement.setAttribute('data-theme', theme);
+					if (localStorage.getItem('theme-mode') === 'dark') {
+						document.documentElement.setAttribute('data-mode', 'dark');
+					}
+				}
+			} catch (e) {}
+		})();
+	</script>
 	<link href="dist/css/preview.css" rel="stylesheet">
 	<link rel="icon" href="favicon.png" type="image/png">
 	<title>Elvis Alonso Lueje | Portfolio</title>
@@ -1005,46 +1019,66 @@
 		</div>
 	</div>
 	<div class="preview-themes">
-		<a href="#theme-yellow-black" class="preview-theme preview-color-yellow-black" title="Select theme" data-toggle="tooltip" data-theme="dist/css/yellow-black.css" data-theme-bg="light" onclick="changeDownload('light')"></a>
-		<a href="#theme-black-white" class="preview-theme preview-color-black-white" title="Select theme" data-toggle="tooltip" data-theme="dist/css/black-white.css" data-theme-bg="dark" onclick="changeDownload('dark')"></a>
-		<a href="#theme-pink-black" class="preview-theme preview-color-pink-black" title="Select theme" data-toggle="tooltip" data-theme="dist/css/pink-black.css" data-theme-bg="light" onclick="changeDownload('light')"></a>
-		<a href="#theme-blue-black" class="preview-theme preview-color-blue-black" title="Select theme" data-toggle="tooltip" data-theme="dist/css/blue-black.css" data-theme-bg="light" onclick="changeDownload('light')"></a>
+		<a href="#theme-yellow-black" class="preview-theme preview-color-yellow-black" title="Select theme" data-toggle="tooltip" data-theme="yellow-black" data-mode="light"></a>
+		<a href="#theme-black-white" class="preview-theme preview-color-black-white" title="Select theme" data-toggle="tooltip" data-theme="black-white" data-mode="dark"></a>
+		<a href="#theme-pink-black" class="preview-theme preview-color-pink-black" title="Select theme" data-toggle="tooltip" data-theme="pink-black" data-mode="light"></a>
+		<a href="#theme-blue-black" class="preview-theme preview-color-blue-black" title="Select theme" data-toggle="tooltip" data-theme="blue-black" data-mode="light"></a>
 	</div>
 </body>
 <script src="dist/js/all.js"></script>
 <script src="dist/js/i18n.js"></script>
 <script>
-	var darkTheme = false;
 	$(function () {
 		$('[data-toggle="tooltip"]').tooltip();
 
 		$('.preview-theme').click(function () {
-			$('link')[1].href = $(this).data('theme');
-			var imgSrcData = $(this).data('theme-bg') === 'light' ? 'dark-src' : 'light-src';
-			$('img[data-' + imgSrcData + ']').each(function () {
-				$(this).attr('src', $(this).data(imgSrcData));
-			});
-
+			applyTheme($(this).data('theme'), $(this).data('mode'));
 			return false;
 		});
+
+		applyThemeImages();
+		updateDownloadButton();
 	});
+
+	function isDarkMode() {
+		return document.documentElement.getAttribute('data-mode') === 'dark';
+	}
+
+	function applyTheme(theme, mode) {
+		var root = document.documentElement;
+		root.setAttribute('data-theme', theme);
+		if (mode === 'dark') {
+			root.setAttribute('data-mode', 'dark');
+		} else {
+			root.removeAttribute('data-mode');
+		}
+		try {
+			localStorage.setItem('theme', theme);
+			localStorage.setItem('theme-mode', mode);
+		} catch (e) {}
+		applyThemeImages();
+		updateDownloadButton();
+	}
+
+	function applyThemeImages() {
+		var imgSrcData = isDarkMode() ? 'light-src' : 'dark-src';
+		$('img[data-' + imgSrcData + ']').each(function () {
+			$(this).attr('src', $(this).data(imgSrcData));
+		});
+	}
+
+	function updateDownloadButton() {
+		document.getElementById('download-hiperlink').className = isDarkMode() ? 'button-cv-dark' : 'button-cv';
+	}
+
 	function callToChangeLanguage(language) {
 		changeLanguage(language);
-		changeDownload();
+		updateDownloadButton();
 		var year = 2018; // El año desde el que quieres calcular
 		var date = new Date();
 		var currentYear = date.getFullYear();
 		var yearsPassed = currentYear - year;
 		document.getElementById("years").innerHTML = yearsPassed;
-	}
-	function changeDownload(theme) {
-		if(theme === 'light') {
-			darkTheme = false;
-		} else if(theme === 'dark') {
-			darkTheme = true;
-		}
-		var classHiperlink = darkTheme ? 'button-cv-dark' : 'button-cv';
-		document.getElementById('download-hiperlink').className = classHiperlink;
 	}
 
 	document.addEventListener("DOMContentLoaded", function() {
